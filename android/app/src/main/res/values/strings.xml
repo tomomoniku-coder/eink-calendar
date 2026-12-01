@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">E-ink Calendar</string>
+    <string name="widget_description">月の前半と後半を左右に並べたカレンダー</string>
+    <string name="widget_need_permission">アプリを開いて、カレンダーへのアクセスを許可してください</string>
+    <string name="prev_month">前の月</string>
+    <string name="next_month">次の月</string>
+    <string name="back_to_today">今日に戻る</string>
+    <string name="open_app">アプリを開く</string>
+    <string name="important">重要イベント</string>
+    <string name="no_important">この先1年に、繰り返しでない予定はありません</string>
+    <string name="add_event">予定を追加</string>
+    <string name="switch_view">表示を切り替える</string>
+    <string name="no_events">予定はありません</string>
+</resources>

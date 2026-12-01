@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 予定1行。折り返さず、入りきらない分は切る -->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/ev"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:ellipsize="none"
+    android:includeFontPadding="false"
+    android:maxLines="1"
+    android:paddingStart="2dp"
+    android:paddingTop="1dp"
+    android:paddingBottom="1dp"
+    android:textColor="@color/text"
+    android:textSize="10sp" />

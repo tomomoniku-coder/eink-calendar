@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 1ヶ月表示の曜日の見出し1つ -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="0dp"
+    android:layout_height="17dp"
+    android:layout_weight="1">
+
+    <TextView
+        android:id="@+id/wd"
+        android:layout_width="13dp"
+        android:layout_height="13dp"
+        android:layout_gravity="center"
+        android:gravity="center"
+        android:includeFontPadding="false"
+        android:textColor="@color/sub"
+        android:textSize="8sp" />
+</FrameLayout>

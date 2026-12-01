@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- アプリのアイコン（D：縦線のリングを付けた日めくりに「25」を書き、後ろにもう1枚のページを重ねたもの）。app-icon.svg と同じ図形を、中心から72%に縮めて置く -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:pivotX="54"
+        android:pivotY="53"
+        android:scaleX="0.72"
+        android:scaleY="0.72">
+        <!-- 後ろのページ（右と下だけ見える） -->
+        <path
+            android:pathData="M78,37 H79 A6,6 0 0 1 85,43 V81 A6,6 0 0 1 79,87 H35 A6,6 0 0 1 29,81 V80"
+            android:fillColor="#00000000"
+            android:strokeColor="#000000"
+            android:strokeWidth="4.2"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <!-- 前のページ -->
+        <path
+            android:pathData="M28,30 H72 A6,6 0 0 1 78,36 V74 A6,6 0 0 1 72,80 H28 A6,6 0 0 1 22,74 V36 A6,6 0 0 1 28,30 Z"
+            android:fillColor="#00000000"
+            android:strokeColor="#000000"
+            android:strokeWidth="4.2"
+            android:strokeLineJoin="round" />
+        <!-- 上の区切り線とリング4本 -->
+        <path
+            android:pathData="M22,42 H78 M33.5,24 V35 M44.5,24 V35 M55.5,24 V35 M66.5,24 V35"
+            android:fillColor="#00000000"
+            android:strokeColor="#000000"
+            android:strokeWidth="4.2"
+            android:strokeLineCap="round" />
+        <!-- 25。8割に縮め、線の太さが他と同じに見えるよう、縮めた分だけ太くしている -->
+        <group
+            android:pivotX="50"
+            android:pivotY="61.5"
+            android:scaleX="0.8"
+            android:scaleY="0.8">
+            <path
+                android:pathData="M33,55 C33,52 35.5,50 39,50 C43,50 45.5,52.5 45.5,55.5 C45.5,58.5 43.5,60.5 40.5,63.5 L32.5,73 H46 M66,50 H55 L53.5,60.5 C56,59 58,58.5 60,58.5 C64.5,58.5 67,61.5 67,65.5 C67,70 64,73 59.5,73 C56.5,73 54,71.5 53,69.5"
+                android:fillColor="#00000000"
+                android:strokeColor="#000000"
+                android:strokeWidth="5.25"
+                android:strokeLineCap="round"
+                android:strokeLineJoin="round" />
+        </group>
+    </group>
+</vector>

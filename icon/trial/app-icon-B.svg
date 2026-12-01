@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" width="108" height="108">
+  <!-- 試作 B：外枠をなくし、上の帯とリングの付いたカード2枚を左右に並べた案 -->
+  <rect width="108" height="108" fill="#fff"/>
+  <g transform="translate(54 53) scale(0.72) translate(-54 -53)" fill="none" stroke="#000" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="22" y="30" width="27" height="52" rx="6"/><rect x="59" y="30" width="27" height="52" rx="6"/><line x1="22" y1="44" x2="49" y2="44"/><line x1="59" y1="44" x2="86" y2="44"/><line x1="30" y1="24" x2="30" y2="35"/><line x1="41" y1="24" x2="41" y2="35"/><line x1="67" y1="24" x2="67" y2="35"/><line x1="78" y1="24" x2="78" y2="35"/>
+  </g>
+</svg>

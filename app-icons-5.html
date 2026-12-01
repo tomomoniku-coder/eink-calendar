@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>アイコン候補 5の展開</title>
+<style>
+:root {
+  --page: #dcdcdc;
+  --card: #fff;
+  --text: #000;
+  --sub: #555;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  font-family: "Noto Sans JP", "Hiragino Sans", "Yu Gothic UI", system-ui, sans-serif;
+}
+main {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 32px 16px 48px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+}
+.cand {
+  background: var(--card);
+  border: 2px solid #000;
+  border-radius: 12px;
+  padding: 20px 16px;
+  text-align: center;
+}
+.icons { display: flex; align-items: flex-end; justify-content: center; gap: 16px; }
+/* Android のアダプティブアイコン（108dp の画像を丸く切り抜く）と同じ見え方にする。
+   白い背景のアイコンも形が分かるように、切り抜いた外周に細い灰色の線を引く */
+.icon { border-radius: 50%; overflow: hidden; display: block; box-shadow: 0 0 0 1px #999; }
+.big { width: 108px; height: 108px; }
+.small { width: 48px; height: 48px; }
+h2 { font-size: 15px; font-weight: 400; margin: 16px 0 4px; }
+p { font-size: 12px; color: var(--sub); margin: 0; line-height: 1.6; }
+</style>
+</head>
+<body>
+<main>
+
+  <section class="cand">
+    <div class="icons">
+      <svg class="icon big" viewBox="0 0 108 108"><use href="#a"/></svg>
+      <svg class="icon small" viewBox="0 0 108 108"><use href="#a"/></svg>
+    </div>
+    <h2>5-A. 黒の背景</h2>
+    <p>背景を黒にして、白いカレンダーを浮かび上がらせた形。小さいサイズでもカレンダーの輪郭がはっきり見える</p>
+  </section>
+
+  <section class="cand">
+    <div class="icons">
+      <svg class="icon big" viewBox="0 0 108 108"><use href="#b"/></svg>
+      <svg class="icon small" viewBox="0 0 108 108"><use href="#b"/></svg>
+    </div>
+    <h2>5-B. 左右2枚をとじた形</h2>
+    <p>前半と後半を別々の紙にして、それぞれをリングでとじて左右に並べた形</p>
+  </section>
+
+  <section class="cand">
+    <div class="icons">
+      <svg class="icon big" viewBox="0 0 108 108"><use href="#c"/></svg>
+      <svg class="icon small" viewBox="0 0 108 108"><use href="#c"/></svg>
+    </div>
+    <h2>5-C. 今日の行を反転</h2>
+    <p>右側の1行を黒地に白抜きにして、アプリで今日の日付を反転表示していることを表した形</p>
+  </section>
+
+</main>
+
+<!-- アイコンの図形（108×108。丸く切り抜かれても欠けないよう、中央の直径66の範囲に収める）。色は黒と白だけ -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <!-- 5-A：黒の背景に白いカレンダー -->
+    <g id="a">
+      <rect width="108" height="108" fill="#000"/>
+      <rect x="24" y="31" width="60" height="51" rx="6" fill="#fff"/>
+      <line x1="24" y1="42" x2="84" y2="42" stroke="#000" stroke-width="3"/>
+      <rect x="36" y="23" width="6" height="14" rx="3" fill="#fff" stroke="#000" stroke-width="2"/>
+      <rect x="66" y="23" width="6" height="14" rx="3" fill="#fff" stroke="#000" stroke-width="2"/>
+      <line x1="54" y1="48" x2="54" y2="76" stroke="#000" stroke-width="2"/>
+      <g fill="#000">
+        <circle cx="35" cy="52" r="2.8"/><circle cx="35" cy="62" r="2.8"/><circle cx="35" cy="72" r="2.8"/>
+        <circle cx="65" cy="52" r="2.8"/><circle cx="65" cy="62" r="2.8"/><circle cx="65" cy="72" r="2.8"/>
+      </g>
+      <g stroke="#000" stroke-width="2.2" stroke-linecap="round">
+        <line x1="41" y1="52" x2="48" y2="52"/><line x1="41" y1="62" x2="47" y2="62"/><line x1="41" y1="72" x2="48" y2="72"/>
+        <line x1="71" y1="52" x2="78" y2="52"/><line x1="71" y1="62" x2="78" y2="62"/><line x1="71" y1="72" x2="76" y2="72"/>
+      </g>
+    </g>
+
+    <!-- 5-B：左右2枚の紙をそれぞれリングでとじる -->
+    <g id="b">
+      <rect width="108" height="108" fill="#fff"/>
+      <g stroke="#000" stroke-width="3">
+        <rect x="22" y="31" width="30" height="51" rx="5" fill="#fff"/>
+        <rect x="56" y="31" width="30" height="51" rx="5" fill="#fff"/>
+      </g>
+      <path d="M22 36 A5 5 0 0 1 27 31 H47 A5 5 0 0 1 52 36 V42 H22 Z" fill="#000"/>
+      <path d="M56 36 A5 5 0 0 1 61 31 H81 A5 5 0 0 1 86 36 V42 H56 Z" fill="#000"/>
+      <rect x="34.5" y="24" width="5" height="12" rx="2.5" fill="#000" stroke="#fff" stroke-width="1.5"/>
+      <rect x="68.5" y="24" width="5" height="12" rx="2.5" fill="#000" stroke="#fff" stroke-width="1.5"/>
+      <g fill="#000">
+        <circle cx="30" cy="52" r="2.8"/><circle cx="30" cy="62" r="2.8"/><circle cx="30" cy="72" r="2.8"/>
+        <circle cx="64" cy="52" r="2.8"/><circle cx="64" cy="62" r="2.8"/><circle cx="64" cy="72" r="2.8"/>
+      </g>
+      <g stroke="#000" stroke-width="2.2" stroke-linecap="round">
+        <line x1="36" y1="52" x2="45" y2="52"/><line x1="36" y1="62" x2="44" y2="62"/><line x1="36" y1="72" x2="45" y2="72"/>
+        <line x1="70" y1="52" x2="79" y2="52"/><line x1="70" y1="62" x2="79" y2="62"/><line x1="70" y1="72" x2="77" y2="72"/>
+      </g>
+    </g>
+
+    <!-- 5-C：右側の真ん中の行（今日）を黒地に白抜き -->
+    <g id="c">
+      <rect width="108" height="108" fill="#fff"/>
+      <rect x="24" y="31" width="60" height="51" rx="6" fill="#fff" stroke="#000" stroke-width="3"/>
+      <path d="M24 37 A6 6 0 0 1 30 31 H78 A6 6 0 0 1 84 37 V42 H24 Z" fill="#000"/>
+      <rect x="37" y="24" width="5" height="12" rx="2.5" fill="#000" stroke="#fff" stroke-width="1.5"/>
+      <rect x="66" y="24" width="5" height="12" rx="2.5" fill="#000" stroke="#fff" stroke-width="1.5"/>
+      <line x1="54" y1="48" x2="54" y2="76" stroke="#000" stroke-width="2"/>
+      <rect x="57.5" y="56.5" width="23" height="11" rx="2" fill="#000"/>
+      <g fill="#000">
+        <circle cx="35" cy="52" r="2.8"/><circle cx="35" cy="62" r="2.8"/><circle cx="35" cy="72" r="2.8"/>
+        <circle cx="64" cy="52" r="2.8"/><circle cx="64" cy="72" r="2.8"/>
+      </g>
+      <circle cx="64" cy="62" r="2.8" fill="#fff"/>
+      <g stroke="#000" stroke-width="2.2" stroke-linecap="round">
+        <line x1="41" y1="52" x2="48" y2="52"/><line x1="41" y1="62" x2="47" y2="62"/><line x1="41" y1="72" x2="48" y2="72"/>
+        <line x1="70" y1="52" x2="77" y2="52"/><line x1="70" y1="72" x2="75" y2="72"/>
+      </g>
+      <line x1="70" y1="62" x2="77" y2="62" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+    </g>
+  </defs>
+</svg>
+</body>
+</html>

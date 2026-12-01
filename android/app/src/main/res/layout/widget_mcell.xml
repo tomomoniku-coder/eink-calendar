@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  1ヶ月表示の1日分：上に日付、下に予定名を3件まで。4件以上ある日は2件を出し、3行目に残りの件数を出す。
+  どの日も同じ高さにするため、予定のない行も INVISIBLE にして場所を残す
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/mcell"
+    android:layout_width="0dp"
+    android:layout_height="match_parent"
+    android:layout_weight="1"
+    android:orientation="vertical"
+    android:paddingBottom="2dp">
+
+    <LinearLayout
+        android:id="@+id/mhead"
+        android:layout_width="match_parent"
+        android:layout_height="15dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="2dp"
+        android:paddingEnd="2dp">
+
+        <TextView
+            android:id="@+id/mn"
+            android:layout_width="wrap_content"
+            android:layout_height="13dp"
+            android:gravity="center"
+            android:includeFontPadding="false"
+            android:minWidth="14dp"
+            android:paddingStart="2dp"
+            android:paddingEnd="2dp"
+            android:textColor="@color/text"
+            android:textSize="10sp" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/e1"
+        style="@style/WidgetMonthEvent"
+        android:layout_marginTop="1dp" />
+
+    <TextView
+        android:id="@+id/e2"
+        style="@style/WidgetMonthEvent" />
+
+    <TextView
+        android:id="@+id/e3"
+        style="@style/WidgetMonthEvent" />
+
+    <!-- 予定の行を出す場所がないときだけ、件数を「N件」で出す -->
+    <TextView
+        android:id="@+id/more"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:includeFontPadding="false"
+        android:maxLines="1"
+        android:paddingStart="4dp"
+        android:paddingTop="1dp"
+        android:textColor="@color/sub"
+        android:textSize="8sp"
+        android:visibility="gone" />
+</LinearLayout>

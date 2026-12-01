@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- ウィジェットの1ヶ月表示のマスの予定1行。予定名だけを出し、折り返さず入りきらない分は切る -->
+    <style name="WidgetMonthEvent">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginStart">2dp</item>
+        <item name="android:layout_marginEnd">2dp</item>
+        <item name="android:layout_marginBottom">3dp</item>
+        <item name="android:ellipsize">none</item>
+        <item name="android:includeFontPadding">false</item>
+        <!-- 日本語の字形の高さで行の高さを決めると行の間が広がるため、欧文の字形の高さで決めて詰める -->
+        <item name="android:fallbackLineSpacing" tools:targetApi="28">false</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:paddingStart">2dp</item>
+        <item name="android:paddingEnd">2dp</item>
+        <item name="android:textColor">@color/text</item>
+        <item name="android:textSize">8sp</item>
+        <item name="android:visibility">gone</item>
+    </style>
+</resources>

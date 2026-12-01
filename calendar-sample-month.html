@@ -1,0 +1,655 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1ヶ月表示 サンプル</title>
+<style>
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  background: #dcdcdc;
+  color: #000;
+  font-family: "Noto Sans JP", "Hiragino Sans", "Yu Gothic UI", system-ui, sans-serif;
+}
+button, input { font-family: inherit; }
+h1, h2, b, strong { font-weight: 400; }
+.top { display: flex; justify-content: center; gap: 16px; padding: 24px 16px 0; font-size: 14px; }
+.top label { display: flex; align-items: center; gap: 4px; cursor: pointer; }
+.stage { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 40px; padding: 16px 16px 48px; }
+figure { margin: 0; }
+figcaption { text-align: center; font-size: 13px; margin-top: 12px; }
+
+/* ===== 配色：E-ink 版とカラー版（アプリの Palette.kt と同じ値） ===== */
+.phone[data-theme=eink] {
+  --bg: #fff; --card: #fff; --text: #000; --sub: #555; --rule: #000; --border: #000;
+  --sun: #000; --sat: #000; --accent: #000; --on-accent: #fff; --tonal: #fff; --on-tonal: #000;
+  --btn-line: 1px; --radius: 6px; --sel-bg: #fff; --sheet-line: 1.5px; --shade: transparent; --home: #f2f2f2;
+}
+.phone[data-theme=color] {
+  --bg: #F4F5F7; --card: #fff; --text: #1C1F24; --sub: #5F6670; --rule: #E6E9ED; --border: #CDD3DB;
+  --sun: #D64545; --sat: #1F6FEB; --accent: #1F6FEB; --on-accent: #fff; --tonal: #E8DEF8; --on-tonal: #1D192B;
+  --btn-line: 0px; --radius: 12px; --sel-bg: #E3EDFF; --sheet-line: 0px; --shade: rgba(0,0,0,.25); --home: #9db4c8;
+}
+
+.phone {
+  position: relative;
+  width: 384px;
+  max-width: calc(100vw - 32px);
+  height: 820px;
+  border: 10px solid #333;
+  border-radius: 28px;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+}
+.status { height: 24px; flex: none; display: flex; justify-content: space-between; align-items: center; padding: 0 16px; font-size: 12px; background: var(--card); }
+.cal { display: flex; flex-direction: column; min-height: 0; }
+.phone > .cal { flex: 1; }
+.title { flex: none; margin: 0; padding: 10px 0; font-size: 20px; text-align: center; background: var(--card); border-bottom: 1px solid var(--border); }
+.body { flex: 1; min-height: 0; position: relative; }
+
+/* ===== 下のボタンの帯 ===== */
+.bar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  padding: 8px 12px 12px;
+  background: var(--card);
+  border-top: 1px solid var(--border);
+}
+.rb {
+  flex: none;
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  border: var(--btn-line) solid var(--text);
+  background: var(--tonal);
+  color: var(--on-tonal);
+  display: grid;
+  place-items: center;
+  padding: 0;
+  cursor: pointer;
+}
+.rb.primary { background: var(--accent); color: var(--on-accent); }
+.rb svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.gap { flex: none; width: 8px; }
+.ggap { flex: none; width: 24px; }
+.fill { flex: 1; }
+.pill {
+  flex: none;
+  height: 44px;
+  padding: 0 28px;
+  border-radius: 22px;
+  border: var(--btn-line) solid var(--text);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 14px;
+  cursor: pointer;
+}
+@media (max-width: 420px) {
+  .rb { width: 38px; height: 38px; }
+  .rb svg { width: 20px; height: 20px; }
+  .ggap { width: 14px; }
+  .gap { width: 6px; }
+}
+
+/* ===== 1週間ごとのカード（今のアプリと同じ表示） ===== */
+.weekview { position: relative; height: 100%; overflow-y: auto; padding: 6px; }
+.pairs { display: flex; flex-direction: column; gap: 6px; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; align-items: stretch; }
+.wcard { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; min-width: 0; }
+.day { display: grid; grid-template-columns: 26px 1fr; min-height: 36px; border-top: 1px solid var(--rule); cursor: pointer; position: relative; }
+.day:first-child { border-top: none; }
+.day.other { opacity: .45; }
+.dcol { display: flex; flex-direction: column; align-items: center; padding: 4px 0 3px; gap: 1px; }
+.dcol .n { font-size: 13px; line-height: 20px; }
+.wd { font-size: 9px; width: 15px; height: 15px; line-height: 13px; text-align: center; border: 1px solid transparent; border-radius: 3px; }
+.evs { list-style: none; margin: 0; padding: 4px 4px 4px 1px; min-width: 0; }
+.evs li { font-size: 11px; line-height: 1.5; white-space: nowrap; overflow: hidden; display: flex; align-items: center; }
+.evs li .dot { flex: none; width: 4px; height: 4px; border-radius: 50%; background: var(--c); margin: 0 3px 0 1px; }
+.evs li time { margin-right: 4px; font-variant-numeric: tabular-nums; color: var(--sub); }
+.evs li.hol { font-size: 10px; color: var(--sun); }
+.evs li.allday { margin: 1px 0; }
+.ad { flex: none; }
+
+/* ===== 1ヶ月表示：上に月のカレンダー、下に選んだ日の予定の一覧 ===== */
+.monthview { height: 100%; display: flex; flex-direction: column; padding: 6px; gap: 6px; }
+.mgrid { flex: none; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.mrow { display: grid; grid-template-columns: repeat(7, 1fr); }
+.mweek { border-top: 1px solid var(--rule); }
+.whead div { height: 20px; display: grid; place-items: center; font-size: 10px; }
+.mc { min-width: 0; min-height: 62px; border-left: 1px solid var(--rule); cursor: pointer; position: relative; }
+.mc:first-child { border-left: none; }
+.mc.other { opacity: .45; }
+.mhead { height: 17px; display: flex; align-items: center; padding: 1px 2px 0; }
+.mn { font-size: 11px; min-width: 16px; height: 15px; line-height: 13px; padding: 0 2px; text-align: center; border: 1px solid transparent; border-radius: 3px; font-variant-numeric: tabular-nums; }
+.mc ul { list-style: none; margin: 0; padding: 1px 2px 2px; }
+.mc li { font-size: 10px; line-height: 14px; white-space: nowrap; overflow: hidden; text-overflow: clip; padding: 0 2px; margin-bottom: 1px; border-radius: 2px; }
+.mc li.more { color: var(--sub); font-size: 9px; }
+/* 選んだ日：枠で囲む */
+.mc.sel::after { content: ""; position: absolute; inset: 0; border: 2px solid var(--accent); pointer-events: none; }
+
+.panel { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.phead { flex: none; display: flex; align-items: center; gap: 8px; padding: 2px 2px 6px 6px; }
+.phead h2 { flex: 1; min-width: 0; margin: 0; font-size: 15px; white-space: nowrap; overflow: hidden; }
+.phead h2 small { font-size: 11px; color: var(--sun); margin-left: 6px; }
+.phead .rb { width: 38px; height: 38px; }
+.pbody { flex: 1; min-height: 0; overflow-y: auto; }
+
+/* 予定の一覧（1ヶ月表示の下の一覧と、週カードで日付を押したときのシートで共通） */
+.dlist { list-style: none; margin: 0; padding: 0; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.dlist li { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-top: 1px solid var(--rule); font-size: 13px; white-space: nowrap; overflow: hidden; cursor: pointer; }
+.dlist li:first-child { border-top: none; }
+.dlist .dot { flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--c); }
+.dlist time { flex: none; width: 40px; font-size: 12px; font-variant-numeric: tabular-nums; color: var(--sub); }
+.dlist .t { overflow: hidden; }
+.empty { font-size: 13px; color: var(--sub); text-align: center; margin: 20px 0; }
+
+/* ----- E-ink 版の見た目 ----- */
+.phone[data-theme=eink] .sun .wd, .phone[data-theme=eink] .holiday .wd { background: #000; color: #fff; }
+.phone[data-theme=eink] .sat .wd { border-color: #000; }
+.phone[data-theme=eink] .day.today::after { content: ""; position: absolute; inset: 0; border: 2px solid #000; pointer-events: none; }
+.phone[data-theme=eink] .day.today .dcol { background: #000; color: #fff; }
+.phone[data-theme=eink] .day.today.sun .wd, .phone[data-theme=eink] .day.today.holiday .wd { background: #fff; color: #000; }
+.phone[data-theme=eink] .day.today.sat .wd { border-color: #fff; }
+.phone[data-theme=eink] .evs li .dot { background: #000; }
+.phone[data-theme=eink] .evs li time { color: #000; }
+.phone[data-theme=eink] .ad { background: #000; color: #fff; border-radius: 2px; padding: 0 3px; margin-right: 3px; }
+.phone[data-theme=eink] .dlist .dot { background: #000; }
+.phone[data-theme=eink] .dlist time { color: #000; }
+.phone[data-theme=eink] .dlist .ad { font-size: 11px; }
+/* 曜日の見出しと日付：日曜・祝日は黒地に白、土曜は枠で囲む */
+.phone[data-theme=eink] .whead .s span, .phone[data-theme=eink] .whead .t span { width: 15px; height: 15px; line-height: 13px; text-align: center; border: 1px solid #000; border-radius: 3px; }
+.phone[data-theme=eink] .whead .s span { background: #000; color: #fff; }
+.phone[data-theme=eink] .mc.sun .mn, .phone[data-theme=eink] .mc.holiday .mn { background: #000; color: #fff; border-color: #000; }
+.phone[data-theme=eink] .mc.sat .mn { border-color: #000; }
+/* 今日：日付の段を黒地にする */
+.phone[data-theme=eink] .mc.today .mhead { background: #000; color: #fff; }
+.phone[data-theme=eink] .mc.today.sun .mn, .phone[data-theme=eink] .mc.today.holiday .mn { background: #fff; color: #000; border-color: #fff; }
+.phone[data-theme=eink] .mc.today.sat .mn { border-color: #fff; }
+/* 終日の予定は細い枠で囲む */
+.phone[data-theme=eink] .mc li.allday { border: 1px solid #000; line-height: 12px; }
+
+/* ----- カラー版の見た目 ----- */
+.phone[data-theme=color] .sun .n, .phone[data-theme=color] .holiday .n, .phone[data-theme=color] .sun .wd, .phone[data-theme=color] .holiday .wd { color: var(--sun); }
+.phone[data-theme=color] .sat .n, .phone[data-theme=color] .sat .wd { color: var(--sat); }
+.phone[data-theme=color] .wd { color: var(--sub); }
+.phone[data-theme=color] .day.today { background: var(--sel-bg); }
+.phone[data-theme=color] .day.today::after { content: ""; position: absolute; inset: 0; border: 2px solid var(--accent); pointer-events: none; }
+.phone[data-theme=color] .day.today .n { width: 20px; height: 20px; line-height: 20px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 11px; text-align: center; }
+.phone[data-theme=color] .evs li.allday { background: color-mix(in srgb, var(--c) 18%, transparent); border-left: 3px solid var(--c); padding-left: 5px; }
+.phone[data-theme=color] .evs li.allday .ad::after { content: " "; }
+.phone[data-theme=color] .whead .s { color: var(--sun); }
+.phone[data-theme=color] .whead .t { color: var(--sat); }
+.phone[data-theme=color] .whead { color: var(--sub); }
+.phone[data-theme=color] .mc.sun .mn, .phone[data-theme=color] .mc.holiday .mn { color: var(--sun); }
+.phone[data-theme=color] .mc.sat .mn { color: var(--sat); }
+.phone[data-theme=color] .mc.today .mn { background: var(--accent); color: #fff; border-radius: 8px; }
+.phone[data-theme=color] .mc.sel { background: var(--sel-bg); }
+.phone[data-theme=color] .mc li.allday { background: color-mix(in srgb, var(--c) 18%, transparent); }
+.phone[data-theme=color] .dlist .ad { font-size: 12px; color: var(--sub); }
+
+/* ===== 下から出るシート（週カードで日付を押したときの一覧、予定の登録・編集） ===== */
+.shade { position: absolute; inset: 0; background: var(--shade); z-index: 5; }
+.sheet {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  min-height: 45%;
+  max-height: 80%;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  background: var(--card);
+  border-top: var(--sheet-line) solid var(--text);
+  border-radius: 16px 16px 0 0;
+  box-shadow: 0 -2px 12px rgba(0,0,0,.12);
+}
+.phone[data-theme=eink] .sheet { box-shadow: none; }
+.sheet-head { flex: none; display: flex; align-items: baseline; gap: 8px; padding: 14px 16px 10px; }
+.sheet-head h2 { flex: 1; margin: 0; font-size: 16px; }
+.sheet-head span { font-size: 13px; color: var(--sub); }
+.sheet-body { flex: 1; min-height: 0; overflow-y: auto; padding: 0 10px 10px; }
+.field { display: block; border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; margin-bottom: 8px; background: var(--card); }
+.field > span { display: block; font-size: 11px; color: var(--sub); margin-bottom: 4px; }
+.field input[type=text], .field input[type=time] { width: 100%; border: none; background: transparent; font-size: 15px; color: var(--text); outline: none; padding: 0; }
+.field.row { display: flex; justify-content: space-between; align-items: center; }
+.field.row > span { margin: 0; font-size: 14px; color: var(--text); }
+.field.row input { width: 20px; height: 20px; accent-color: var(--accent); }
+.field.off { opacity: .4; pointer-events: none; }
+
+/* ===== ホーム画面とウィジェット：アプリと同じ表示を、文字とボタンを小さくして出す ===== */
+.home { flex: 1; min-height: 0; display: flex; flex-direction: column; background: var(--home); padding: 0 8px; }
+.home .status { background: transparent; padding: 0 8px; }
+.widget {
+  margin-top: 10px;
+  height: 610px;
+  flex: none;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.widget .title { font-size: 14px; text-align: left; padding: 8px 12px 6px; }
+.widget .bar { padding: 6px 8px 8px; }
+.widget .rb { width: 34px; height: 34px; }
+.widget .rb svg { width: 18px; height: 18px; }
+.widget .gap { width: 6px; }
+.widget .ggap { width: 20px; }
+.widget .weekview { padding: 5px; }
+.widget .pairs, .widget .pair { gap: 4px; }
+.widget .wcard { border-radius: calc(var(--radius) * .7); }
+.widget .day { grid-template-columns: 22px 1fr; min-height: 30px; }
+.widget .dcol { padding: 3px 0 2px; }
+.widget .dcol .n { font-size: 11px; line-height: 16px; }
+.widget .wd { font-size: 8px; width: 12px; height: 12px; line-height: 10px; }
+.widget .evs { padding: 3px 3px 3px 1px; }
+.widget .evs li { font-size: 10px; line-height: 1.45; }
+.widget .evs li.hol { font-size: 9px; }
+.widget .evs li time { margin-right: 3px; }
+.phone[data-theme=color] .widget .day.today .n { width: 17px; height: 17px; line-height: 17px; font-size: 10px; }
+.widget .monthview { padding: 5px; gap: 4px; }
+.widget .mgrid { border-radius: calc(var(--radius) * .7); }
+.widget .whead div { height: 17px; font-size: 9px; }
+.phone[data-theme=eink] .widget .whead .s span, .phone[data-theme=eink] .widget .whead .t span { width: 13px; height: 13px; line-height: 11px; }
+.widget .mc { min-height: 52px; }
+.widget .mhead { height: 15px; }
+.widget .mn { font-size: 10px; min-width: 14px; height: 13px; line-height: 11px; }
+.widget .mc li { font-size: 9px; line-height: 12px; }
+.phone[data-theme=eink] .widget .mc li.allday { line-height: 10px; }
+.widget .mc li.more { font-size: 8px; }
+.widget .phead { padding: 0 0 4px 4px; }
+.widget .phead h2 { font-size: 12px; }
+.widget .phead h2 small { font-size: 10px; }
+.widget .phead .rb { width: 28px; height: 28px; }
+.widget .phead .rb svg { width: 16px; height: 16px; }
+.widget .dlist { border-radius: calc(var(--radius) * .7); }
+.widget .dlist li { padding: 6px 10px; gap: 6px; font-size: 11px; }
+.widget .dlist time { width: 32px; font-size: 10px; }
+.widget .dlist .dot { width: 5px; height: 5px; }
+.phone[data-theme=eink] .widget .dlist .ad { font-size: 9px; }
+.widget .empty { font-size: 11px; margin: 12px 0; }
+.dock { margin-top: auto; display: flex; justify-content: space-around; padding: 16px 8px 20px; }
+.dock i { width: 50px; height: 50px; border-radius: 14px; border: 1px solid var(--border); background: var(--card); }
+</style>
+</head>
+<body>
+<div class="top">
+  <label><input type="radio" name="theme" value="eink" checked> E-ink 版</label>
+  <label><input type="radio" name="theme" value="color"> カラー版</label>
+</div>
+
+<div class="stage">
+  <figure>
+    <div class="phone" id="appPhone" data-theme="eink">
+      <div class="status"><span>9:41</span><span>87%</span></div>
+      <div class="cal" id="appCal"></div>
+
+      <div class="shade" id="shade" hidden></div>
+
+      <!-- 週カードで日付を押したときの予定の一覧（今のアプリと同じ） -->
+      <section class="sheet" id="listSheet" hidden>
+        <div class="sheet-head"><h2 id="lTitle"></h2></div>
+        <div class="sheet-body">
+          <ul class="dlist" id="lList"></ul>
+          <p class="empty" id="lEmpty" hidden>予定はありません</p>
+        </div>
+        <div class="bar">
+          <button class="rb" id="lClose" aria-label="閉じる"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+          <span class="fill"></span>
+          <button class="rb" id="lPrev" aria-label="前の日"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <span class="gap"></span>
+          <button class="rb" id="lNext" aria-label="次の日"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+          <span class="ggap"></span>
+          <button class="rb primary" id="lAdd" aria-label="予定を追加"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+        </div>
+      </section>
+
+      <!-- 予定の登録・編集 -->
+      <section class="sheet" id="formSheet" hidden>
+        <div class="sheet-head"><h2 id="fHead"></h2><span id="fDate"></span></div>
+        <div class="sheet-body">
+          <label class="field"><span>タイトル</span><input type="text" id="fTitle" placeholder="予定の内容を入力"></label>
+          <label class="field row"><span>終日</span><input type="checkbox" id="fAllday"></label>
+          <label class="field" id="fTimeField"><span>開始時刻（空欄なら時刻なし）</span><input type="time" id="fTime"></label>
+        </div>
+        <div class="bar">
+          <button class="rb" id="fClose" aria-label="閉じる"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+          <span class="fill"></span>
+          <button class="pill" id="fSave">保存</button>
+        </div>
+      </section>
+    </div>
+    <figcaption>アプリ画面</figcaption>
+  </figure>
+
+  <figure>
+    <div class="phone" data-theme="eink">
+      <div class="home">
+        <div class="status"><span>9:41</span><span>87%</span></div>
+        <div class="widget cal" id="widgetCal"></div>
+        <div class="dock"><i></i><i></i><i></i><i></i></div>
+      </div>
+    </div>
+    <figcaption>ホーム画面ウィジェット（予定と ＋ を押すと左のアプリ画面が開く）</figcaption>
+  </figure>
+</div>
+
+<script>
+const TODAY = (() => { const n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); })();
+const WD = ['日','月','火','水','木','金','土'];
+const HOLIDAYS = {
+  '2026-9-21': '敬老の日', '2026-9-22': '国民の休日', '2026-9-23': '秋分の日',
+  '2026-10-12': 'スポーツの日', '2026-11-3': '文化の日', '2026-11-23': '勤労感謝の日',
+  '2027-1-1': '元日', '2027-1-11': '成人の日', '2027-2-11': '建国記念の日', '2027-2-23': '天皇誕生日'
+};
+const COLORS = { work: '#1F6FEB', private: '#2E9E5B', family: '#E8833A', health: '#D64545', study: '#8E5BD6' };
+const WORK = [['チーム朝会','work'],['画面設計のレビュー','work'],['お客様と要件の確認','work'],['1on1 田中さん','work'],['A社 打ち合わせ','work'],['企画書の提出','work'],['予算レビュー','work'],['採用面接','work'],['週報まとめ','work']];
+const LIFE = [['公園で朝の散歩','private'],['家族で図書館へ','family'],['ウクレレの練習','private'],['ジム','health'],['歯医者','health'],['ヨガ','health'],['英会話レッスン','study'],['資格の勉強','study'],['友人と夕食','private'],['美容院','private'],['映画','private'],['買い物','private'],['子どもの習い事の送迎','family'],['実家に電話','family'],['保護者会','family'],['家族で外食','family']];
+const ALLDAY = [['大阪出張','work'],['家族旅行','family'],['展示会','work']];
+const TIMES = ['07:30','09:00','09:30','10:00','11:30','13:00','14:00','15:30','17:00','18:30','19:30','20:00'];
+const ICON = {
+  gear: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
+  star: '<svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>',
+  left: '<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',
+  right: '<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>',
+  refresh: '<svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/></svg>',
+  plus: '<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',
+  month: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9.5h18M3 15h18M9 9.5V21M15 9.5V21"/></svg>',
+  week: '<svg viewBox="0 0 24 24"><rect x="3.5" y="4" width="7.5" height="16" rx="1.5"/><rect x="13" y="4" width="7.5" height="16" rx="1.5"/></svg>'
+};
+
+const $ = id => document.getElementById(id);
+const rnd = s => { const x = Math.sin(s) * 10000; return x - Math.floor(x); };
+const key = d => d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
+const same = (a, b) => key(a) === key(b);
+const addDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+const parseKey = k => { const [y, m, d] = k.split('-').map(Number); return new Date(y, m - 1, d); };
+const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const dateLabel = d => (d.getMonth() + 1) + '月' + d.getDate() + '日（' + WD[d.getDay()] + '）';
+const thisMonth = () => new Date(TODAY.getFullYear(), TODAY.getMonth(), 1);
+
+// ---- 予定データ（日付ごとに最初に表示したときダミー予定を作り、以後は編集結果を保持する。アプリとウィジェットで共通） ----
+const store = new Map();
+let seq = 0;
+function genEvents(d) {
+  const s = d.getFullYear() * 400 + d.getMonth() * 32 + d.getDate();
+  const weekend = d.getDay() === 0 || d.getDay() === 6;
+  const n = Math.floor(rnd(s) * (weekend ? 4 : 6));
+  const list = [];
+  if (rnd(s + 7) > 0.9) {
+    const a = ALLDAY[Math.floor(rnd(s + 9) * ALLDAY.length)];
+    list.push({ id: ++seq, title: a[0], cat: a[1], allday: true, time: '' });
+  }
+  const pool = weekend ? LIFE : WORK.concat(LIFE);
+  const used = new Set(), usedT = new Set();
+  for (let i = 0; i < n; i++) {
+    let k = Math.floor(rnd(s + i * 31 + 3) * pool.length);
+    while (used.has(k)) k = (k + 1) % pool.length;
+    used.add(k);
+    let time = '';
+    if (rnd(s + i * 17 + 5) < 0.85) {
+      let ti = Math.floor(rnd(s + i * 13 + 1) * TIMES.length);
+      while (usedT.has(ti)) ti = (ti + 1) % TIMES.length;
+      usedT.add(ti);
+      time = TIMES[ti];
+    }
+    list.push({ id: ++seq, title: pool[k][0], cat: pool[k][1], allday: false, time });
+  }
+  return list;
+}
+// 並び順：終日 → 時刻なし → 開始時刻の早い順
+const order = e => e.allday ? -2 : e.time ? Number(e.time.replace(':', '')) : -1;
+function eventsOf(d) {
+  const k = key(d);
+  if (!store.has(k)) store.set(k, genEvents(d));
+  return store.get(k).sort((a, b) => order(a) - order(b));
+}
+
+// ---- 月の週：1日を含む週の日曜から、月末を含む週の土曜まで ----
+function weeksOf(month) {
+  const y = month.getFullYear(), m = month.getMonth();
+  const first = new Date(y, m, 1), last = new Date(y, m + 1, 0);
+  let d = addDays(first, -first.getDay());
+  const end = addDays(last, 6 - last.getDay());
+  const weeks = [];
+  while (d <= end) {
+    weeks.push(Array.from({ length: 7 }, (_, i) => addDays(d, i)));
+    d = addDays(d, 7);
+  }
+  return weeks;
+}
+// 1週目と2週目、3週目と4週目…を組にする。週が奇数なら次の週を足す
+function weekPairs(month) {
+  const weeks = weeksOf(month);
+  if (weeks.length % 2 === 1) {
+    const lastSat = weeks[weeks.length - 1][6];
+    weeks.push(Array.from({ length: 7 }, (_, i) => addDays(lastSat, i + 1)));
+  }
+  const pairs = [];
+  for (let i = 0; i < weeks.length; i += 2) pairs.push([weeks[i], weeks[i + 1]]);
+  return pairs;
+}
+
+function weekLine(e) {
+  const style = `style="--c:${COLORS[e.cat]}"`;
+  if (e.allday) return `<li class="allday" ${style}><span class="ad">終日</span>${esc(e.title)}</li>`;
+  return `<li ${style}><i class="dot"></i>${e.time ? `<time>${e.time}</time>` : ''}${esc(e.title)}</li>`;
+}
+// 1ヶ月表示のマス：予定名だけを出す（時刻と先頭の印は出さない）
+function monthLine(e) {
+  return `<li${e.allday ? ' class="allday"' : ''} style="--c:${COLORS[e.cat]}">${esc(e.title)}</li>`;
+}
+// 予定の一覧の行：先頭に「・」、時刻、予定名
+function listItems(d) {
+  return eventsOf(d).map(e =>
+    `<li data-id="${e.id}" style="--c:${COLORS[e.cat]}"><i class="dot"></i><time>${e.allday ? '<span class="ad">終日</span>' : e.time}</time><span class="t">${esc(e.title)}</span></li>`
+  ).join('');
+}
+
+const CAL_MARKUP = `
+<h1 class="title"></h1>
+<div class="body">
+  <div class="weekview"><div class="pairs"></div></div>
+  <div class="monthview" hidden>
+    <div class="mgrid"></div>
+    <div class="panel">
+      <div class="phead"><h2 class="ptitle"></h2><button class="rb primary padd" aria-label="予定を追加">${ICON.plus}</button></div>
+      <div class="pbody"><ul class="dlist plist"></ul><p class="empty pempty" hidden>予定はありません</p></div>
+    </div>
+  </div>
+</div>
+<div class="bar">
+  <button class="rb" aria-label="設定">${ICON.gear}</button>
+  <span class="gap"></span>
+  <button class="rb toggle"></button>
+  <span class="fill"></span>
+  <button class="rb" aria-label="重要イベント">${ICON.star}</button>
+  <span class="ggap"></span>
+  <button class="rb prev" aria-label="前の月">${ICON.left}</button>
+  <span class="gap"></span>
+  <button class="rb next" aria-label="次の月">${ICON.right}</button>
+  <span class="ggap"></span>
+  <button class="rb today" aria-label="今日に戻る">${ICON.refresh}</button>
+</div>`;
+
+/**
+ * カレンダー1つ分（アプリとウィジェットで1つずつ）。月・表示の種類・選んだ日はそれぞれが持つ。
+ * pairAlign: 週カードで今日が3・4週目にあるとき、その組を表示枠の中央（アプリ）か上の端（ウィジェット）に置く
+ */
+function createCal(root, opt) {
+  root.innerHTML = CAL_MARKUP;
+  const q = s => root.querySelector(s);
+  const st = { view: 'week', month: thisMonth(), selected: TODAY };
+
+  function classes(d, base) {
+    const c = [base];
+    if (d.getDay() === 0) c.push('sun');
+    if (d.getDay() === 6) c.push('sat');
+    if (HOLIDAYS[key(d)]) c.push('holiday');
+    if (same(d, TODAY)) c.push('today');
+    if (d.getMonth() !== st.month.getMonth()) c.push('other');
+    return c;
+  }
+  function weekCell(d) {
+    const hol = HOLIDAYS[key(d)];
+    const items = (hol ? `<li class="hol">${hol}</li>` : '') + eventsOf(d).map(weekLine).join('');
+    return `<div class="${classes(d, 'day').join(' ')}" data-date="${key(d)}"><div class="dcol"><span class="n">${d.getDate()}</span><span class="wd">${WD[d.getDay()]}</span></div><ul class="evs">${items}</ul></div>`;
+  }
+  // 1日に2件まで出し、3件以上ある日は残りの件数を「＋N件」で出す
+  function monthCell(d) {
+    const evs = eventsOf(d);
+    const c = classes(d, 'mc');
+    if (same(d, st.selected)) c.push('sel');
+    const more = evs.length > 2 ? `<li class="more">＋${evs.length - 2}件</li>` : '';
+    return `<div class="${c.join(' ')}" data-date="${key(d)}"><div class="mhead"><span class="mn">${d.getDate()}</span></div><ul>${evs.slice(0, 2).map(monthLine).join('')}${more}</ul></div>`;
+  }
+  function drawWeek(scroll) {
+    const pairs = weekPairs(st.month);
+    q('.pairs').innerHTML = pairs.map(p => `<div class="pair">${p.map(w => `<section class="wcard">${w.map(weekCell).join('')}</section>`).join('')}</div>`).join('');
+    if (!scroll) return;
+    // 今日を含む組で最初の位置を決める。1・2週目は一番上、3・4週目は pairAlign、5週目以降は一番下
+    const box = q('.weekview');
+    const idx = pairs.findIndex(p => p.some(w => w.some(d => same(d, TODAY))));
+    if (idx <= 0) box.scrollTop = 0;
+    else if (idx >= 2) box.scrollTop = box.scrollHeight;
+    else {
+      const row = q('.pairs').children[idx];
+      box.scrollTop = opt.pairAlign === 'top'
+        ? row.offsetTop - 6
+        : row.offsetTop + row.offsetHeight / 2 - box.clientHeight / 2;
+    }
+  }
+  function drawMonth() {
+    const head = `<div class="mrow whead">${WD.map((w, i) => `<div class="${i === 0 ? 's' : i === 6 ? 't' : ''}"><span>${w}</span></div>`).join('')}</div>`;
+    q('.mgrid').innerHTML = head + weeksOf(st.month).map(w => `<div class="mrow mweek">${w.map(monthCell).join('')}</div>`).join('');
+    const d = st.selected;
+    const hol = HOLIDAYS[key(d)];
+    q('.ptitle').innerHTML = dateLabel(d) + (hol ? `<small>${hol}</small>` : '');
+    const items = listItems(d);
+    q('.plist').innerHTML = items;
+    q('.plist').hidden = !items;
+    q('.pempty').hidden = !!items;
+  }
+  function draw(scroll) {
+    q('.title').textContent = st.month.getFullYear() + '年' + (st.month.getMonth() + 1) + '月';
+    const week = st.view === 'week';
+    q('.weekview').hidden = !week;
+    q('.monthview').hidden = week;
+    // 切り替えボタンには、押すと切り替わる先の表示のアイコンを出す
+    q('.toggle').innerHTML = week ? ICON.month : ICON.week;
+    q('.toggle').setAttribute('aria-label', week ? '1ヶ月表示に切り替える' : '1週間ごとのカードに切り替える');
+    if (week) drawWeek(scroll); else drawMonth();
+  }
+  // 月を変えたとき、1ヶ月表示で選ぶ日：今月なら今日、ほかの月なら1日
+  function shiftMonth(n) {
+    st.month = new Date(st.month.getFullYear(), st.month.getMonth() + n, 1);
+    st.selected = same(st.month, thisMonth()) ? TODAY : st.month;
+    draw(true);
+  }
+  q('.prev').onclick = () => shiftMonth(-1);
+  q('.next').onclick = () => shiftMonth(1);
+  q('.today').onclick = () => { st.month = thisMonth(); st.selected = TODAY; draw(true); };
+  q('.toggle').onclick = () => { st.view = st.view === 'week' ? 'month' : 'week'; draw(true); };
+  q('.pairs').addEventListener('click', e => {
+    const cell = e.target.closest('.day');
+    if (cell) opt.onWeekDay(parseKey(cell.dataset.date));
+  });
+  // 1ヶ月表示：日付を押すと、その日を選んで下の一覧を入れ替える。登録の画面は開かない
+  q('.mgrid').addEventListener('click', e => {
+    const cell = e.target.closest('.mc');
+    if (!cell) return;
+    st.selected = parseKey(cell.dataset.date);
+    drawMonth();
+  });
+  q('.plist').addEventListener('click', e => {
+    const li = e.target.closest('li');
+    if (li) opt.onEvent(st.selected, eventsOf(st.selected).find(x => x.id === Number(li.dataset.id)));
+  });
+  q('.padd').onclick = () => opt.onAdd(st.selected);
+  return { draw };
+}
+
+// ---- アプリのシート ----
+let sheetDate = null, editing = null, formFrom = null;
+function closeSheets() { $('listSheet').hidden = true; $('formSheet').hidden = true; $('shade').hidden = true; }
+$('shade').onclick = closeSheets;
+function openList(d) {
+  sheetDate = d;
+  const hol = HOLIDAYS[key(d)];
+  $('lTitle').textContent = dateLabel(d) + (hol ? '　' + hol : '');
+  const items = listItems(d);
+  $('lList').innerHTML = items;
+  $('lList').hidden = !items;
+  $('lEmpty').hidden = !!items;
+  $('formSheet').hidden = true;
+  $('shade').hidden = false;
+  $('listSheet').hidden = false;
+}
+$('lList').addEventListener('click', e => {
+  const li = e.target.closest('li');
+  if (li) openForm(sheetDate, eventsOf(sheetDate).find(x => x.id === Number(li.dataset.id)), 'list');
+});
+$('lPrev').onclick = () => openList(addDays(sheetDate, -1));
+$('lNext').onclick = () => openList(addDays(sheetDate, 1));
+$('lAdd').onclick = () => openForm(sheetDate, null, 'list');
+$('lClose').onclick = closeSheets;
+
+function syncAllday() { $('fTimeField').classList.toggle('off', $('fAllday').checked); }
+$('fAllday').onchange = syncAllday;
+function openForm(d, ev, from) {
+  sheetDate = d; editing = ev; formFrom = from;
+  $('fHead').textContent = ev ? '予定の編集' : '新しい予定';
+  $('fDate').textContent = dateLabel(d);
+  $('fTitle').value = ev ? ev.title : '';
+  $('fAllday').checked = ev ? ev.allday : false;
+  $('fTime').value = ev ? ev.time : '';
+  syncAllday();
+  $('listSheet').hidden = true;
+  $('shade').hidden = false;
+  $('formSheet').hidden = false;
+  if (!ev) $('fTitle').focus({ preventScroll: true });
+}
+function backFromForm() { if (formFrom === 'list') openList(sheetDate); else closeSheets(); }
+$('fClose').onclick = backFromForm;
+$('fSave').onclick = () => {
+  const title = $('fTitle').value.trim();
+  if (!title) { $('fTitle').focus(); return; }
+  const allday = $('fAllday').checked;
+  const data = { title, allday, time: allday ? '' : $('fTime').value };
+  if (editing) Object.assign(editing, data);
+  else eventsOf(sheetDate).push({ id: ++seq, cat: 'work', ...data });
+  app.draw(false);
+  widget.draw(false);
+  backFromForm();
+};
+
+// 週カードで日付を押したとき：予定がなければ登録、あれば一覧（今のアプリと同じ）
+const tapWeekDay = d => { if (eventsOf(d).length === 0) openForm(d, null, 'calendar'); else openList(d); };
+const showApp = () => $('appPhone').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+const app = createCal($('appCal'), {
+  pairAlign: 'center',
+  onWeekDay: tapWeekDay,
+  onEvent: (d, ev) => openForm(d, ev, 'panel'),
+  onAdd: d => openForm(d, null, 'panel'),
+});
+// ウィジェット：日付を押すと、1ヶ月表示ではウィジェットの中で選んだ日を入れ替える。
+// 週カードの日付・下の一覧の予定・＋ を押すと、アプリを開いてシートを出す
+const widget = createCal($('widgetCal'), {
+  pairAlign: 'top',
+  onWeekDay: d => { showApp(); tapWeekDay(d); },
+  onEvent: (d, ev) => { showApp(); openForm(d, ev, 'panel'); },
+  onAdd: d => { showApp(); openForm(d, null, 'panel'); },
+});
+
+document.querySelectorAll('input[name=theme]').forEach(r => r.onchange = () => {
+  document.querySelectorAll('.phone').forEach(p => { p.dataset.theme = r.value; });
+});
+app.draw(true);
+widget.draw(true);
+</script>
+</body>
+</html>

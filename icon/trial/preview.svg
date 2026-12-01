@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000"><rect width="1000" height="1000" fill="#3a3f47"/><defs><clipPath id="m"><circle cx="54" cy="54" r="54"/></clipPath></defs><g transform="translate(60 40) scale(3)"><g clip-path="url(#m)"><rect width="108" height="108" fill="#fff"/>
+  <g transform="translate(54 53) scale(0.72) translate(-54 -53)" fill="none" stroke="#000" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="25" y="30" width="58" height="52" rx="7"/>
+    <line x1="25" y1="44" x2="83" y2="44"/>
+    <line x1="36" y1="24" x2="36" y2="35"/>
+    <line x1="48" y1="24" x2="48" y2="35"/>
+    <line x1="60" y1="24" x2="60" y2="35"/>
+    <line x1="72" y1="24" x2="72" y2="35"/>
+    <line x1="54" y1="44" x2="54" y2="82"/>
+  </g>
+</g></g><g transform="translate(420 290) scale(0.6)"><g clip-path="url(#m)"><rect width="108" height="108" fill="#fff"/>
+  <g transform="translate(54 53) scale(0.72) translate(-54 -53)" fill="none" stroke="#000" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="25" y="30" width="58" height="52" rx="7"/>
+    <line x1="25" y1="44" x2="83" y2="44"/>
+    <line x1="36" y1="24" x2="36" y2="35"/>
+    <line x1="48" y1="24" x2="48" y2="35"/>
+    <line x1="60" y1="24" x2="60" y2="35"/>
+    <line x1="72" y1="24" x2="72" y2="35"/>
+    <line x1="54" y1="44" x2="54" y2="82"/>
+  </g>
+</g></g><text x="222" y="440" fill="#fff" font-size="34" text-anchor="middle" font-family="Hiragino Sans">今</text><g transform="translate(540 40) scale(3)"><g clip-path="url(#m)"><rect width="108" height="108" fill="#fff"/>
+  <g transform="translate(54 53) scale(0.72) translate(-54 -53)" fill="none" stroke="#000" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="25" y="30" width="58" height="52" rx="7"/><line x1="25" y1="44" x2="83" y2="44"/><line x1="36" y1="24" x2="36" y2="35"/><line x1="48" y1="24" x2="48" y2="35"/><line x1="60" y1="24" x2="60" y2="35"/><line x1="72" y1="24" x2="72" y2="35"/><rect x="31" y="50" width="20" height="26" rx="3.5" stroke-width="3.4"/><rect x="57" y="50" width="20" height="26" rx="3.5" stroke-width="3.4"/>
+  </g>
+</g></g><g transform="translate(900 290) scale(0.6)"><g clip-path="url(#m)"><rect width="108" height="108" fill="#fff"/>
+  <g transform="translate(54 53) scale(0.72) translate(-54 -53)" fill="none" stroke="#000" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="25" y="30" width="58" height="52" rx="7"/><line x1="25" y1="44" x2="83" y2="44"/><line x1="36" y1="24" x2="36" y2="35"/><line x1="48" y1="24" x2="48" y2="35"/><line x1="60" y1="24" x2="60" y2="35"/><line x1="72" y1="24" x2="72" y2="35"/><rect x="31" y="50" width="20" height="26" rx="3.5" stroke-width="3.4"/><rect x="57" y="50" width="20" height="26" rx="3.5" stroke-width="3.4"/>
+  </g>
+</g></g><text x="702" y="440" fill="#fff" font-size="34" text-anchor="middle" font-family="Hiragino Sans">A</text><g transform="translate(60 520) scale(3)"><g clip-path="url(#m)"><rect width="108" height="108" fill="#fff"/>
+  <g transform="translate(54 53) scale(0.72) translate(-54 -53)" fill="none" stroke="#000" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="22" y="30" width="27" height="52" rx="6"/><rect x="59" y="30" width="27" height="52" rx="6"/><line x1="22" y1="44" x2="49" y2="44"/><line x1="59" y1="44" x2="86" y2="44"/><line x1="30" y1="24" x2="30" y2="35"/><line x1="41" y1="24" x2="41" y2="35"/><line x1="67" y1="24" x2="67" y2="35"/><line x1="78" y1="24" x2="78" y2="35"/>
+  </g>
+</g></g><g transform="translate(420 770) scale(0.6)"><g clip-path="url(#m)"><rect width="108" height="108" fill="#fff"/>
+  <g transform="translate(54 53) scale(0.72) translate(-54 -53)" fill="none" stroke="#000" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="22" y="30" width="27" height="52" rx="6"/><rect x="59" y="30" width="27" height="52" rx="6"/><line x1="22" y1="44" x2="49" y2="44"/><line x1="59" y1="44" x2="86" y2="44"/><line x1="30" y1="24" x2="30" y2="35"/><line x1="41" y1="24" x2="41" y2="35"/><line x1="67" y1="24" x2="67" y2="35"/><line x1="78" y1="24" x2="78" y2="35"/>
+  </g>
+</g></g><text x="222" y="920" fill="#fff" font-size="34" text-anchor="middle" font-family="Hiragino Sans">B</text><g transform="translate(540 520) scale(3)"><g clip-path="url(#m)"><rect width="108" height="108" fill="#fff"/>
+  <g transform="translate(54 53) scale(0.72) translate(-54 -53)" fill="none" stroke="#000" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="25" y1="38" x2="83" y2="38"/><line x1="36" y1="24" x2="36" y2="32"/><line x1="48" y1="24" x2="48" y2="32"/><line x1="60" y1="24" x2="60" y2="32"/><line x1="72" y1="24" x2="72" y2="32"/><rect x="25" y="46" width="25" height="36" rx="5"/><rect x="58" y="46" width="25" height="36" rx="5"/>
+  </g>
+</g></g><g transform="translate(900 770) scale(0.6)"><g clip-path="url(#m)"><rect width="108" height="108" fill="#fff"/>
+  <g transform="translate(54 53) scale(0.72) translate(-54 -53)" fill="none" stroke="#000" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="25" y1="38" x2="83" y2="38"/><line x1="36" y1="24" x2="36" y2="32"/><line x1="48" y1="24" x2="48" y2="32"/><line x1="60" y1="24" x2="60" y2="32"/><line x1="72" y1="24" x2="72" y2="32"/><rect x="25" y="46" width="25" height="36" rx="5"/><rect x="58" y="46" width="25" height="36" rx="5"/>
+  </g>
+</g></g><text x="702" y="920" fill="#fff" font-size="34" text-anchor="middle" font-family="Hiragino Sans">C</text></svg>
